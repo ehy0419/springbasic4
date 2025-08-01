@@ -14,6 +14,11 @@ public class MemberController {
 
     private final MemberService memberService;
 
+    @GetMapping("/")
+    public String home() {
+        return "Spring Boot가 정상적으로 작동 중입니다!";
+    }
+
     @PostMapping("/members")
     public MemberResponseDto createMember(
             @RequestBody MemberRequestDto memberRequestDto
@@ -33,7 +38,7 @@ public class MemberController {
         return memberService.getMember(memberId);
     }
 
-    @PutMapping("/members/{/memberId}")
+    @PutMapping("/members/{memberId}")
     public MemberResponseDto updateMember(
             @RequestBody MemberRequestDto memberRequestDto,
             @PathVariable Long memberId
